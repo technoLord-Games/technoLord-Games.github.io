@@ -3,236 +3,531 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechnoLord Games | Capsule Kingdom War</title>
+  <title>TechnoLord Games</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b101b;
-      color: #f1f5f9;
-      line-height: 1.5;
-      padding: 20px 16px 40px;
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f5f7;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --yt: #dc2626;
+      --yt-hover: #b91c1c;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+
+    body.dark {
+      --bg: #09090b;
+      --surface: #121216;
+      --card: #18181b;
+      --border: #27272a;
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --yt: #ef4444;
+      --yt-hover: #dc2626;
+      --badge-bg: #172554;
+      --badge-text: #93c5fd;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
     .badge {
       display: inline-block;
-      background: #172033;
-      color: #60a5fa;
-      border: 1px solid #24324d;
-      padding: 5px 12px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .welcome {
-      background: #111827;
-      border: 1px solid #1f2937;
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
-    .welcome h2 { font-size: 20px; color: #ffffff; margin-bottom: 6px; }
-    .welcome p { font-size: 14px; color: #94a3b8; }
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 24px;
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
     }
-    .stat-box {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 14px;
-      padding: 14px;
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
-    .stat-label {
-      font-size: 12px;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
       margin-bottom: 6px;
     }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      animation: pulse 1.6s infinite;
+
+    p {
+      color: var(--muted);
+      font-size: 0.95rem;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+
+    /* Features Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 18px 0;
     }
-    .stat-num { font-size: 24px; font-weight: 800; color: #ffffff; }
-    h1 { font-size: 34px; line-height: 1.15; margin-bottom: 10px; }
-    .sub { color: #94a3b8; font-size: 15px; margin-bottom: 20px; }
-    .card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 14px;
+
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 16px;
-      margin-bottom: 12px;
     }
-    .card h3 { font-size: 17px; color: #ffffff; margin-bottom: 4px; }
-    .card p { font-size: 14px; color: #94a3b8; }
-    .upcoming {
-      border-style: dashed;
-      border-color: #334155;
-      margin-top: 22px;
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
     }
-    .tag {
-      font-size: 11px;
-      background: #1e293b;
-      color: #cbd5e1;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
+
     .btn {
       display: block;
       width: 100%;
       text-align: center;
       text-decoration: none;
       font-weight: 700;
-      font-size: 16px;
-      padding: 14px 16px;
+      font-size: 1rem;
+      padding: 14px 20px;
       border-radius: 12px;
-      margin-top: 12px;
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .btn-primary { background: #2563eb; color: #ffffff; }
-    .btn-yt { background: #dc2626; color: #ffffff; }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-yt {
+      background: var(--yt);
+    }
+
+    .btn-yt:hover {
+      background: var(--yt-hover);
+    }
+
+    /* 2D Black & White Mini Game */
+    .game-section {
+      text-align: center;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    canvas#bwGame {
+      width: 100%;
+      max-width: 640px;
+      height: 200px;
+      background: #ffffff;
+      border: 2px solid #000000;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    body.dark canvas#bwGame {
+      border-color: #ffffff;
+    }
+
+    .game-hint {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Upcoming Tag */
+    .dev-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
     footer {
       text-align: center;
-      margin-top: 28px;
-      font-size: 13px;
-      color: #64748b;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+
+  <!-- Top Bar -->
+  <header>
+    <div class="brand">TechnoLord</div>
+    <button class="theme-btn" id="themeToggle">🌙 Dark Mode</button>
+  </header>
+
+  <main>
     <div class="badge">Built on Android • Godot 4</div>
 
-    <div class="welcome">
-      <h2>Welcome, Player!</h2>
-      <p>You have entered the official hub of TechnoLord Games. Follow live dev updates, upcoming 3D indie titles, and playable builds made purely on mobile.</p>
-    </div>
+    <!-- Welcome Card -->
+    <section class="card">
+      <h1>Welcome, Player!</h1>
+      <p>
+        Official hub of TechnoLord Games. Follow live dev updates, upcoming 3D indie titles,
+        and playable browser builds made purely on mobile.
+      </p>
+    </section>
 
-    <div class="stats">
-      <div class="stat-box">
-        <div class="stat-label"><span class="dot"></span> Active Now</div>
-        <div class="stat-num" id="live-count">1</div>
+    <!-- Main 3D Game -->
+    <section class="card">
+      <h2>Capsule Kingdom War</h2>
+      <p>
+        A 3D action-strategy arena game built completely on an Android phone using Godot Engine 4
+        and Acode — no PC required.
+      </p>
+
+      <div class="grid">
+        <div class="feature-box">
+          <h3>3D Arena Combat</h3>
+          <p>Fast sword slash combos, directional shield blocking (+10 DEF), and intense wave battles.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Attribute Shop</h3>
+          <p>Earn Gold from defeated enemies and Kingdom Bosses to upgrade HP, DMG, DEF, and SPD anytime.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Dynamic Difficulty</h3>
+          <p>Every newly spawned enemy and boss scales up in health, damage, and speed as you survive.</p>
+        </div>
+        <div class="feature-box">
+          <h3>AI Army &amp; Level Up</h3>
+          <p>Summon allied fighters to battle beside you, collect XP, and level up your warrior stats.</p>
+        </div>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">Lifetime Players</div>
-        <div class="stat-num" id="total-count">...</div>
+
+      <div class="btn-group">
+        <!-- Yahan apna Capsule Kingdom War ka exact game link daalna -->
+        <a href="YOUR_GAME_LINK_HERE" class="btn btn-primary">Play on Browser</a>
+        <a href="https://youtube.com/@ItsTechnoLord" target="_blank" class="btn btn-yt">
+          Subscribe on YouTube (@ItsTechnoLord)
+        </a>
       </div>
-    </div>
+    </section>
 
-    <h1>Capsule Kingdom War</h1>
-    <p class="sub">A 3D action-strategy arena game built completely on an Android phone using Godot Engine 4 and Acode — no PC required.</p>
+    <!-- In-Built 2D Black & White Mini Game -->
+    <section class="card game-section">
+      <div class="game-header">
+        <span>Shadow Dash (2D B&amp;W)</span>
+        <span>Score: <span id="scoreVal">0</span> | Best: <span id="bestVal">0</span></span>
+      </div>
+      <canvas id="bwGame" width="600" height="200"></canvas>
+      <p class="game-hint">Tap the box (or press Space) to Jump. Avoid the blocks!</p>
+    </section>
 
-    <div class="card">
-      <h3>3D Arena Combat</h3>
-      <p>Fast sword slash combos, directional shield blocking (+10 DEF), and intense wave battles.</p>
-    </div>
+    <!-- Upcoming Game -->
+    <section class="card">
+      <h3>Open Pixel <span class="dev-tag">In Development</span></h3>
+      <p>
+        An upcoming 3D sandbox world focused on creativity, exploration, and smooth mobile performance.
+      </p>
+    </section>
 
-    <div class="card">
-      <h3>Attribute Shop</h3>
-      <p>Earn Gold from defeated enemies and Kingdom Bosses to upgrade HP, DMG, DEF, and SPD anytime.</p>
-    </div>
-
-    <div class="card">
-      <h3>Dynamic Difficulty</h3>
-      <p>Every newly spawned enemy and boss scales up in health, damage, and speed as you survive.</p>
-    </div>
-
-    <div class="card">
-      <h3>AI Army &amp; Level Up</h3>
-      <p>Summon allied fighters to battle beside you, collect XP, and level up your warrior stats.</p>
-    </div>
-
-<a class="btn btn-primary" href="https://technolord-games.itch.io/capsule-kingdom-war" target="_blank" rel="noopener noreferrer">
-Play on Browser
- </a>
-
-    <a class="btn btn-yt" href="https://www.youtube.com/@TechnoLordofficials" target="_blank" rel="noopener noreferrer">
-      Subscribe on YouTube (@TechnoLordofficials)
-    </a>
-
-    <div class="card upcoming">
-      <h3>Open Pixel <span class="tag">In Development</span></h3>
-      <p>An upcoming 3D sandbox world focused on creativity, exploration, and smooth mobile performance.</p>
-    </div>
-
-    <footer>© 2026 TechnoLord Games • Made on Android</footer>
-  </div>
+    <footer>
+      © 2026 TechnoLord Games • Built on Mobile
+    </footer>
+  </main>
 
   <script>
-    // Optional: Paste your free Firebase Realtime Database URL below for real multi-user Live Active count
-    // Example: "https://your-project-default-rtdb.firebaseio.com"
-    const FIREBASE_URL = "";
+    // --- Dark / Light Mode Logic (Default: White) ---
+    const themeBtn = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("tl_theme");
 
-    async function loadLifetimeCount() {
-      const el = document.getElementById("total-count");
-      const counted = sessionStorage.getItem("tl_visit_done");
-      const endpoint = counted
-        ? "https://api.counterapi.dev/v1/technolord-games-hub/visits"
-        : "https://api.counterapi.dev/v1/technolord-games-hub/visits/up";
-      try {
-        const res = await fetch(endpoint);
-        const data = await res.json();
-        if (typeof data.count === "number") {
-          el.textContent = data.count.toLocaleString();
-          sessionStorage.setItem("tl_visit_done", "1");
-        } else {
-          el.textContent = "1";
-        }
-      } catch (e) {
-        el.textContent = "1";
-      }
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.textContent = "☀️ Light Mode";
     }
 
-    async function syncLivePlayers() {
-      const el = document.getElementById("live-count");
-      if (!FIREBASE_URL) {
-        el.textContent = "1";
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeBtn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+      localStorage.setItem("tl_theme", isDark ? "dark" : "light");
+    });
+
+    // --- 2D Black & White Mini Game: Shadow Dash ---
+    const canvas = document.getElementById("bwGame");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("scoreVal");
+    const bestEl = document.getElementById("bestVal");
+
+    let bestScore = Number(localStorage.getItem("tl_bw_best")) || 0;
+    bestEl.textContent = bestScore;
+
+    let gameRunning = false;
+    let gameOver = false;
+    let score = 0;
+    let speed = 5;
+    let frame = 0;
+
+    const groundY = 165;
+    const player = {
+      x: 60,
+      y: groundY - 28,
+      w: 24,
+      h: 28,
+      dy: 0,
+      gravity: 0.75,
+      jumpPower: -12.5,
+      grounded: true
+    };
+
+    let obstacles = [];
+
+    function resetGame() {
+      score = 0;
+      speed = 5;
+      frame = 0;
+      obstacles = [];
+      player.y = groundY - player.h;
+      player.dy = 0;
+      player.grounded = true;
+      gameOver = false;
+      gameRunning = true;
+      scoreEl.textContent = "0";
+    }
+
+    function jump() {
+      if (!gameRunning || gameOver) {
+        resetGame();
         return;
       }
-      let uid = sessionStorage.getItem("tl_uid");
-      if (!uid) {
-        uid = "p_" + Math.random().toString(36).slice(2, 10);
-        sessionStorage.setItem("tl_uid", uid);
-      }
-      try {
-        const now = Date.now();
-        await fetch(`${FIREBASE_URL}/active/${uid}.json`, {
-          method: "PUT",
-          body: JSON.stringify(now)
-        });
-        const res = await fetch(`${FIREBASE_URL}/active.json`);
-        const data = await res.json();
-        let active = 0;
-        if (data) {
-          for (const k in data) {
-            if (now - data[k] < 45000) active++;
-          }
-        }
-        el.textContent = Math.max(1, active).toLocaleString();
-      } catch (e) {
-        el.textContent = "1";
+      if (player.grounded) {
+        player.dy = player.jumpPower;
+        player.grounded = false;
       }
     }
 
-    loadLifetimeCount();
-    syncLivePlayers();
-    setInterval(syncLivePlayers, 20000);
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      jump();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowUp") {
+        e.preventDefault();
+        jump();
+      }
+    });
+
+    function update() {
+      if (!gameRunning || gameOver) return;
+
+      frame++;
+      if (frame % 6 === 0) {
+        score++;
+        scoreEl.textContent = score;
+        if (score > bestScore) {
+          bestScore = score;
+          bestEl.textContent = bestScore;
+          localStorage.setItem("tl_bw_best", bestScore);
+        }
+      }
+
+      // Gradually increase speed
+      if (frame % 300 === 0 && speed < 11) {
+        speed += 0.5;
+      }
+
+      // Player physics
+      player.dy += player.gravity;
+      player.y += player.dy;
+      if (player.y >= groundY - player.h) {
+        player.y = groundY - player.h;
+        player.dy = 0;
+        player.grounded = true;
+      }
+
+      // Spawn obstacles
+      if (frame % Math.max(45, Math.floor(85 - speed * 3)) === 0) {
+        const h = 22 + Math.floor(Math.random() * 20);
+        obstacles.push({
+          x: canvas.width,
+          y: groundY - h,
+          w: 18,
+          h: h
+        });
+      }
+
+      // Move obstacles & check collision
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
+        obs.x -= speed;
+
+        // Collision check
+        if (
+          player.x < obs.x + obs.w &&
+          player.x + player.w > obs.x &&
+          player.y < obs.y + obs.h &&
+          player.y + player.h > obs.y
+        ) {
+          gameOver = true;
+        }
+
+        if (obs.x + obs.w < 0) {
+          obstacles.splice(i, 1);
+        }
+      }
+    }
+
+    function draw() {
+      const isDark = document.body.classList.contains("dark");
+      const bg = isDark ? "#000000" : "#ffffff";
+      const fg = isDark ? "#ffffff" : "#000000";
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Ground line
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(canvas.width, groundY);
+      ctx.stroke();
+
+      // Player
+      ctx.fillStyle = fg;
+      ctx.fillRect(player.x, player.y, player.w, player.h);
+
+      // Obstacles
+      for (const obs of obstacles) {
+        ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+      }
+
+      // Start / Game Over Overlay
+      if (!gameRunning || gameOver) {
+        ctx.fillStyle = fg;
+        ctx.font = "bold 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          gameOver ? "GAME OVER — TAP TO RETRY" : "TAP TO PLAY SHADOW DASH",
+          canvas.width / 2,
+          95
+        );
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
   </script>
 </body>
 </html>
