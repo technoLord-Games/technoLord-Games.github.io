@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechnoLord Games</title>
+  <title>SoloTech Games</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -266,7 +266,7 @@
 
   <!-- Top Bar -->
   <header>
-    <div class="brand">TechnoLord</div>
+    <div class="brand">SoloTech</div>
     <button class="theme-btn" id="themeToggle">🌙 Dark Mode</button>
   </header>
 
@@ -277,7 +277,7 @@
     <section class="card">
       <h1>Welcome, Player!</h1>
       <p>
-        Official hub of TechnoLord Games. Follow live dev updates, upcoming 3D indie titles,
+        Official hub of SoloTech Games. Follow live dev updates, upcoming 3D indie titles,
         and playable browser builds made purely on mobile.
       </p>
     </section>
@@ -310,10 +310,9 @@
       </div>
 
       <div class="btn-group">
-        <!-- Yahan apna Capsule Kingdom War ka exact game link daalna -->
-        <a href="https://technolord-games.itch.io/capsule-kingdom-war" class="btn btn-primary">Play on Browser</a>
-        <a href="https://youtube.com/@ItsTechnoLord" target="_blank" class="btn btn-yt">
-          Subscribe on YouTube (@ItsTechnoLord)
+        <a href="https://technolord-games.itch.io/capsule-kingdom-war" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Play on Browser</a>
+        <a href="https://youtube.com/@SoloTechOfficial" target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+          Subscribe on YouTube (@SoloTechOfficial)
         </a>
       </div>
     </section>
@@ -337,14 +336,14 @@
     </section>
 
     <footer>
-      © 2026 TechnoLord Games • Built on Mobile
+      © 2026 SoloTech Games • Built on Mobile
     </footer>
   </main>
 
   <script>
     // --- Dark / Light Mode Logic (Default: White) ---
     const themeBtn = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("tl_theme");
+    const savedTheme = localStorage.getItem("st_theme");
 
     if (savedTheme === "dark") {
       document.body.classList.add("dark");
@@ -355,7 +354,7 @@
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
       themeBtn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
-      localStorage.setItem("tl_theme", isDark ? "dark" : "light");
+      localStorage.setItem("st_theme", isDark ? "dark" : "light");
     });
 
     // --- 2D Black & White Mini Game: Shadow Dash ---
@@ -364,7 +363,7 @@
     const scoreEl = document.getElementById("scoreVal");
     const bestEl = document.getElementById("bestVal");
 
-    let bestScore = Number(localStorage.getItem("tl_bw_best")) || 0;
+    let bestScore = Number(localStorage.getItem("st_bw_best")) || 0;
     bestEl.textContent = bestScore;
 
     let gameRunning = false;
@@ -433,16 +432,14 @@
         if (score > bestScore) {
           bestScore = score;
           bestEl.textContent = bestScore;
-          localStorage.setItem("tl_bw_best", bestScore);
+          localStorage.setItem("st_bw_best", bestScore);
         }
       }
 
-      // Gradually increase speed
       if (frame % 300 === 0 && speed < 11) {
         speed += 0.5;
       }
 
-      // Player physics
       player.dy += player.gravity;
       player.y += player.dy;
       if (player.y >= groundY - player.h) {
@@ -451,7 +448,6 @@
         player.grounded = true;
       }
 
-      // Spawn obstacles
       if (frame % Math.max(45, Math.floor(85 - speed * 3)) === 0) {
         const h = 22 + Math.floor(Math.random() * 20);
         obstacles.push({
@@ -462,12 +458,10 @@
         });
       }
 
-      // Move obstacles & check collision
       for (let i = obstacles.length - 1; i >= 0; i--) {
         const obs = obstacles[i];
         obs.x -= speed;
 
-        // Collision check
         if (
           player.x < obs.x + obs.w &&
           player.x + player.w > obs.x &&
@@ -491,7 +485,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Ground line
       ctx.strokeStyle = fg;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -499,16 +492,13 @@
       ctx.lineTo(canvas.width, groundY);
       ctx.stroke();
 
-      // Player
       ctx.fillStyle = fg;
       ctx.fillRect(player.x, player.y, player.w, player.h);
 
-      // Obstacles
       for (const obs of obstacles) {
         ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
       }
 
-      // Start / Game Over Overlay
       if (!gameRunning || gameOver) {
         ctx.fillStyle = fg;
         ctx.font = "bold 20px sans-serif";
@@ -530,4 +520,5 @@
     loop();
   </script>
 </body>
-</html>
+                                                            </html>
+                                                            
